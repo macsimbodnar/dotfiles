@@ -1,0 +1,65 @@
+" Minimal and practical ~/.vimrc
+
+" Encoding
+set encoding=utf-8
+set fileencoding=utf-8
+
+" Disable old vi compatibility
+set nocompatible
+
+" Indentation
+set autoindent
+set smartindent
+set tabstop=4
+set shiftwidth=4
+set expandtab
+
+" UI
+set number
+set ruler
+set showmatch
+set cursorline
+
+" Search
+set ignorecase
+set smartcase
+set incsearch
+set hlsearch
+
+" Editing
+set backspace=indent,eol,start
+set textwidth=120
+
+" Mouse and clipboard
+set mouse=a
+set clipboard=unnamed
+" On Linux 'unnamed' is the mouse selection; the system clipboard is 'unnamedplus'.
+if has('unnamedplus')
+    set clipboard^=unnamedplus
+endif
+
+" Better splits
+set splitbelow
+set splitright
+
+" Syntax and filetype support
+syntax on
+filetype plugin indent on
+
+" Truecolor only where the terminal announces it. has('termguicolors') says what
+" vim was built with, not what the terminal can do; without this guard a
+" 256-color terminal gets wrong colors.
+if has('termguicolors') && $COLORTERM =~# '^\(truecolor\|24bit\)$'
+    set termguicolors
+endif
+
+" Colorscheme: first one this vim ships. retrobox needs 9.1, habamax 9.0,
+" desert is in every version.
+set background=dark
+for s:scheme in ['retrobox', 'habamax', 'desert']
+    try
+        execute 'colorscheme' s:scheme
+        break
+    catch /^Vim\%((\a\+)\)\=:E185/
+    endtry
+endfor

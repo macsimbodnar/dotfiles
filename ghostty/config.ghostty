@@ -71,6 +71,8 @@ adjust-cell-height = 8%
 # Terminal brightens ANSI text at draw time but reports only the original table,
 # so palette 2, 4 and 6 are sampled from a screenshot of Terminal instead. The
 # other ANSI colors were not on screen and are still the unadjusted table values.
+#
+# Palette 12 is not from Terminal: its #0000FF is unreadable on this background.
 
 background = #1E1E1E
 foreground = #FFFFFF
@@ -89,7 +91,7 @@ palette = 8=#666666
 palette = 9=#E60000
 palette = 10=#00D900
 palette = 11=#E6E600
-palette = 12=#0000FF
+palette = 12=#5C9CFF
 palette = 13=#E600E6
 palette = 14=#00E6E6
 palette = 15=#E6E6E6

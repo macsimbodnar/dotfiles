@@ -35,13 +35,11 @@ Opus 5.5 · dotfiles ⎇ master* · ctx ███████░░░ 68% 136k/
 
 ## Vim
 
-### To configure vim:
-* `ln -s .vimrc ~/.vimrc`
-* `git clone https://github.com/ctrlpvim/ctrlp.vim.git ~/.vim/bundle/ctrlp.vim`
-* `git clone https://github.com/scrooloose/nerdtree.git ~/.vim/bundle/nerdtree`
-* `git clone git@github.com:vim-airline/vim-airline.git ~/.vim/bundle/vim-airline`
+Config in `vim/`, no plugins. Syntax highlighting, line numbers, `retrobox` colorscheme
+(`habamax` on vim 9.0, `desert` on older).
 
-### Hot keys
-* `Ctrl + n`: toggle NERDTree
-* `I`:        toggle NERDTree hidden files
-* `Ctrl + w Ctrl + w`: Switch tab
+### To configure vim:
+* `./vim/setup.sh`
+
+Symlinks `~/.vim` to `vim/`; vim reads `~/.vim/vimrc`. Safe to re-run; an existing
+`~/.vim` or `~/.vimrc` is kept as `<name>.bak.<timestamp>`.

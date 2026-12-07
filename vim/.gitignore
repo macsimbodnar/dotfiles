@@ -1,0 +1,3 @@
+# ~/.vim is a symlink to this directory, so vim writes its state here.
+.netrwhist
+*.sw?
